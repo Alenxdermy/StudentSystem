@@ -1,0 +1,31 @@
+-- 创建数据库
+CREATE DATABASE IF NOT EXISTS student_manager DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+
+USE student_manager;
+
+-- 管理员用户表
+CREATE TABLE IF NOT EXISTS `user` (
+    `id` INT AUTO_INCREMENT PRIMARY KEY COMMENT '主键ID',
+    `username` VARCHAR(50) NOT NULL UNIQUE COMMENT '用户名',
+    `password` VARCHAR(100) NOT NULL COMMENT '密码',
+    `nickname` VARCHAR(50) DEFAULT NULL COMMENT '昵称',
+    `create_time` DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    `update_time` DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='用户表';
+
+-- 学生信息表
+CREATE TABLE IF NOT EXISTS `student` (
+    `id` INT AUTO_INCREMENT PRIMARY KEY COMMENT '主键ID',
+    `student_id` VARCHAR(20) NOT NULL UNIQUE COMMENT '学号',
+    `name` VARCHAR(50) NOT NULL COMMENT '姓名',
+    `gender` TINYINT DEFAULT 1 COMMENT '性别 (0:女, 1:男)',
+    `age` INT DEFAULT NULL COMMENT '年龄',
+    `phone` VARCHAR(20) DEFAULT NULL COMMENT '电话',
+    `email` VARCHAR(50) DEFAULT NULL COMMENT '邮箱',
+    `address` VARCHAR(255) DEFAULT NULL COMMENT '地址',
+    `create_time` DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    `update_time` DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='学生表';
+
+-- 初始管理员数据 (密码: 123456, 后面会由代码加密存储，这里仅作演示或通过接口注册)
+-- INSERT INTO `user` (username, password, nickname) VALUES ('admin', '123456', '超级管理员');
