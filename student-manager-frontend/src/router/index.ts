@@ -1,5 +1,10 @@
 import { createRouter, createWebHistory } from "vue-router";
 import type { RouteRecordRaw } from "vue-router";
+import NProgress from "nprogress";
+import "nprogress/nprogress.css";
+
+// NProgress 配置
+NProgress.configure({ showSpinner: false });
 
 const routes: Array<RouteRecordRaw> = [
   {
@@ -33,6 +38,7 @@ const router = createRouter({
 
 // 路由守卫
 router.beforeEach((to) => {
+  NProgress.start();
   const user = localStorage.getItem("user");
   const isAuthPage = to.path === "/login" || to.path === "/register";
 
@@ -40,6 +46,10 @@ router.beforeEach((to) => {
   if (!user && !isAuthPage) {
     return "/login";
   }
+});
+
+router.afterEach(() => {
+  NProgress.done();
 });
 
 export default router;
