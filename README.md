@@ -29,7 +29,7 @@
 
 ### 1. 数据库配置
 1. 确保已安装 MySQL 8.0。
-2. 登录 MySQL (账号: `root`, 密码: `e9937tdz`)。
+2. 登录 MySQL (账号: `Your account`, 密码: `Your password`)。
 3. 执行根目录下的 `db.sql` 文件创建数据库和表。
 
 ### 2. 后端启动
